@@ -1,79 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- policy domain (English default): privacy policy + user agreement + first-launch consent dialog.
-     Structure mirrors values-zh-rCN/strings_policy.xml, which is the compliance baseline text. -->
+<!-- policy domain (Turkish). Çince sürüm esas alınır (policy_lang_disclaimer). -->
 <resources>
-    <!-- Document titles (policy screen top bar) -->
-    <string name="policy_doc_privacy">Privacy policy</string>
-    <string name="policy_doc_agreement">User agreement</string>
-    <!-- Header line and language disclaimer (shown in every locale) -->
-    <string name="policy_meta_updated_version">Last updated: %1$s · Version %2$d</string>
-    <string name="policy_lang_disclaimer">Non-Chinese translations are for reference only; the Simplified Chinese version prevails.</string>
-    <!-- First-launch consent dialog (spec §1.4) -->
-    <string name="policy_consent_title">Privacy policy &amp; user agreement</string>
-    <string name="policy_consent_body">Welcome to NovaX. The developer does not collect any personal information through this app: there are no analytics, ads, or reporting components, and all data such as watch history and NAS credentials stays on your device only. When you use scraping or network source features, requests go directly from your device to the servers you have configured (see the full text for details).</string>
-    <string name="policy_consent_view_full">View the full Privacy policy and User agreement</string>
-    <string name="policy_consent_agree">Agree and continue</string>
-    <string name="policy_consent_decline">Decline</string>
+    <string name="policy_doc_privacy">Gizlilik politikası</string>
+    <string name="policy_doc_agreement">Kullanıcı sözleşmesi</string>
+    <string name="policy_meta_updated_version">Son güncelleme: %1$s · Sürüm %2$d</string>
+    <string name="policy_lang_disclaimer">Çince dışındaki çeviriler yalnızca bilgi amaçlıdır; Basitleştirilmiş Çince sürüm esastır.</string>
+    <string name="policy_consent_title">Gizlilik politikası ve kullanıcı sözleşmesi</string>
+    <string name="policy_consent_body">NovaX\'e hoş geldiniz. Geliştirici bu uygulama aracılığıyla hiçbir kişisel bilgi toplamaz: analiz, reklam veya raporlama bileşeni yoktur; izleme geçmişi ve NAS kimlik bilgileri gibi tüm veriler yalnızca cihazınızda kalır. Bilgi çekme veya ağ kaynağı özelliklerini kullandığınızda istekler doğrudan cihazınızdan yapılandırdığınız sunuculara gider (ayrıntılar için tam metne bakın).</string>
+    <string name="policy_consent_view_full">Gizlilik politikasının ve Kullanıcı sözleşmesinin tamamını görüntüle</string>
+    <string name="policy_consent_agree">Kabul et ve devam et</string>
+    <string name="policy_consent_decline">Reddet</string>
 
-    <!-- Privacy policy (9 sections, 33 paragraphs; keys policy_p{N}_t / policy_p{N}_p{M}) -->
-    <string name="policy_p1_t">1. Overview</string>
-    <string name="policy_p1_p1">NovaX (hereinafter referred to as the app) is a local and local-network video playback tool. The developer does not collect any personal information through the app: no third-party statistics, advertising, push, or crash-reporting SDKs are integrated; no device identifiers, location, contacts, or any other information is collected; the developer has no servers and cannot read any of your data.</string>
-    <string name="policy_p1_p2">The open-source components built into the app (the playback engine, network library, etc.) run solely as local features and do not transmit your personal information to their providers.</string>
-    <string name="policy_p2_t">2. Data stored only on your device</string>
-    <string name="policy_p2_p1">Watch history, favorites, media library index, preferences, and the NAS accounts and passwords you configure are stored only in the app\'s private directory (credentials are encrypted with Android Keystore). This data is never uploaded and is deleted entirely when you uninstall the app.</string>
-    <string name="policy_p2_p2">The developer cannot access the above data; the app has no telemetry or reporting channels either.</string>
-    <string name="policy_p2_p3">Privacy lock: when enabled, the lock PIN is stored only in the app\'s private directory, in encrypted form; watch history and favorites within the locked scope are stored as ciphertext; lock rules never leave the device (no backup, no upload).</string>
-    <string name="policy_p2_p4">Biometrics: fingerprint/face unlock only invokes the Android system BiometricPrompt and completes verification locally; the app does not collect, store, or upload any biometric data. If you deny the related permission, fingerprint/face unlock becomes unavailable while PIN unlock keeps working.</string>
-    <string name="policy_p3_t">3. Network connections and where data goes</string>
-    <string name="policy_p3_p1">All network requests made by the app go directly from your device to the destination servers named for each feature below, with no relay through the developer:</string>
-    <string name="policy_p3_p2">· SMB / WebDAV / SFTP / Jellyfin sources: connect to the servers you enter; credentials are stored on the device only;</string>
-    <string name="policy_p3_p3">· TMDB scraping (optional): after you register and enter your own API key, poster and movie metadata requests go directly from your device to api.themoviedb.org and image.tmdb.org (their servers can see your IP address);</string>
-    <string name="policy_p3_p4">· Casting: sends device-discovery and control commands on the local network; while casting, the app serves the playback stream to the TV at a random address on the local network (local network only; the stream closes when casting stops);</string>
-    <string name="policy_p3_p5">· Direct network links: connects directly to the address you open.</string>
-    <string name="policy_p3_p6">· Update check: at app start (optional and can be turned off) or when you tap “Check for updates”, the device contacts GitHub\'s public API (api.github.com) to look up the latest release. Update packages are downloaded through third-party GitHub acceleration mirrors first (gh-proxy.com, ghfast.top); if a source fails or makes no progress, the app moves on to the next one and falls back to GitHub\'s download servers last. Each downloaded package is verified against the SHA-256 checksums published on GitHub and is not installed if they differ. No account or device identifier is uploaded in this process, but the servers contacted (GitHub or the mirrors) will see your IP address.</string>
-    <string name="policy_p4_t">4. Cleartext traffic notice</string>
-    <string name="policy_p4_p1">The app supports NAS and direct-link sources over http (many home NAS devices do not offer https). With cleartext protocols, transmitted content (including your account credentials and playback) may be intercepted on the link by third parties on the same network; the encryption strength of SFTP/SMB depends on your server configuration. Use trusted networks, or prefer encrypted protocols.</string>
-    <string name="policy_p5_t">5. Permission list and purposes</string>
-    <string name="policy_p5_p1">The app declares 16 permissions in total (three of which are legacy-compatibility permissions); their purposes and the consequences of denial are as follows:</string>
-    <string name="policy_p5_p2">1. Network (INTERNET): network playback, NAS source connections, scraping, and casting. If denied, network features are unavailable; local playback is unaffected.</string>
-    <string name="policy_p5_p3">2. Network state (ACCESS_NETWORK_STATE): detects metered networks to provide data-usage reminders. If denied, those reminders stop working.</string>
-    <string name="policy_p5_p4">3. Wi-Fi state (ACCESS_WIFI_STATE): cast device discovery. If denied, discovering cast devices is affected.</string>
-    <string name="policy_p5_p5">4. Wi-Fi multicast (CHANGE_WIFI_MULTICAST_STATE): required by the DLNA device-discovery protocol. If denied, TVs cannot be discovered.</string>
-    <string name="policy_p5_p6">5. Notifications (POST_NOTIFICATIONS, Android 13+): notification controls for background playback. If denied, background playback has no notification.</string>
-    <string name="policy_p5_p7">6. Wake lock (WAKE_LOCK): keeps background playback from being interrupted.</string>
-    <string name="policy_p5_p8">7-8. Foreground service (FOREGROUND_SERVICE / FOREGROUND_SERVICE_MEDIA_PLAYBACK): the background playback service.</string>
-    <string name="policy_p5_p9">9. All files access (MANAGE_EXTERNAL_STORAGE): playing non-standard formats such as RMVB together with their subtitles requires full file visibility. This permission takes effect only after you grant it manually in system settings; without it, common formats can still be played (via the system media library path).</string>
-    <string name="policy_p5_p10">10. Video media reader (READ_MEDIA_VIDEO, Android 13+): scans and plays videos in the media library. If denied, media library videos cannot be scanned (you can grant all files access instead, or open the videos via the system Open with option).</string>
-    <string name="policy_p5_p11">11. Storage read (READ_EXTERNAL_STORAGE, Android 12L and below only): media reading on legacy systems. If denied, media library scanning is unavailable on those systems.</string>
-    <string name="policy_p5_p12">12. Storage write (WRITE_EXTERNAL_STORAGE, Android 9 and below only): saving the donation QR code to the gallery on legacy systems. If denied, the donation code cannot be saved (other features are unaffected).</string>
-    <string name="policy_p5_p13">13. Battery optimization exemption (REQUEST_IGNORE_BATTERY_OPTIMIZATIONS): aggressive background policies on vendors such as Samsung can interrupt long-lived NAS connections. Asked only once; you may decline.</string>
-    <string name="policy_p5_p14">14. Install unknown apps (REQUEST_INSTALL_PACKAGES): used only when you tap “Download &amp; install” in the update dialog, to hand the downloaded update package to the system installer. If denied, one-tap in-app updates are disabled; you can still download the APK in a browser and install it manually.</string>
-    <string name="policy_p5_p15">15. Biometrics (USE_BIOMETRIC): used only when you unlock the privacy lock, to bring up the Android system fingerprint/face verification dialog; verification is completed by the system locally and the app never touches biometric data. If denied, fingerprint/face unlock is unavailable; PIN unlock is unaffected.</string>
-    <string name="policy_p5_p16">16. Fingerprint (USE_FINGERPRINT, Android 9 and below only): legacy-compatibility permission for biometric unlock on older systems. If denied, fingerprint unlock is unavailable on those systems; PIN unlock is unaffected.</string>
-    <string name="policy_p6_t">6. System backups</string>
-    <string name="policy_p6_p1">The app excludes the media database (including NAS credentials and watch history) and all preferences from Android cloud backup and device migration; the SFTP host fingerprint file and local crash logs are excluded as well. Sources must be added again after device migration.</string>
-    <string name="policy_p7_t">7. Minors</string>
-    <string name="policy_p7_p1">The app does not collect any information (including from minors) and has no age gate; parents can manage its use with the screen-time management tools built into the system.</string>
-    <string name="policy_p8_t">8. Changes to this policy</string>
-    <string name="policy_p8_p1">This policy carries a version number and an update date; if the scope of collection or the purposes of permissions change significantly, the consent prompt will be shown again the next time you start the app. Previous versions can be viewed on the releases page.</string>
-    <string name="policy_p9_t">9. Contact us</string>
-    <string name="policy_p9_p1">For any questions, correction, or deletion requests regarding this policy (even though the developer holds none of your data), contact: liuyouwu1999@163.com. We will reply within a reasonable period.</string>
+    <string name="policy_p1_t">1. Genel bakış</string>
+    <string name="policy_p1_p1">NovaX (bundan sonra uygulama), yerel ve yerel ağ üzerinde çalışan bir video oynatma aracıdır. Geliştirici, uygulama aracılığıyla hiçbir kişisel bilgi toplamaz: üçüncü taraf istatistik, reklam, anlık bildirim veya çökme raporlama SDK\'sı entegre edilmemiştir; cihaz tanımlayıcıları, konum, kişiler veya başka hiçbir bilgi toplanmaz; geliştiricinin sunucusu yoktur ve verilerinizin hiçbirini okuyamaz.</string>
+    <string name="policy_p1_p2">Uygulamaya gömülü açık kaynak bileşenler (oynatma motoru, ağ kütüphanesi vb.) yalnızca yerel özellik olarak çalışır ve kişisel bilgilerinizi sağlayıcılarına iletmez.</string>
+    <string name="policy_p2_t">2. Yalnızca cihazınızda saklanan veriler</string>
+    <string name="policy_p2_p1">İzleme geçmişi, favoriler, medya kütüphanesi dizini, tercihler ve yapılandırdığınız NAS hesapları ile parolaları yalnızca uygulamanın özel dizininde saklanır (kimlik bilgileri Android Keystore ile şifrelenir). Bu veriler asla yüklenmez ve uygulamayı kaldırdığınızda tamamen silinir.</string>
+    <string name="policy_p2_p2">Geliştirici yukarıdaki verilere erişemez; uygulamada telemetri veya raporlama kanalı da yoktur.</string>
+    <string name="policy_p2_p3">Gizlilik kilidi: etkinleştirildiğinde kilit PIN\'i yalnızca uygulamanın özel dizininde şifreli biçimde saklanır; kilitli kapsamdaki izleme geçmişi ve favoriler şifreli metin olarak saklanır; kilit kuralları cihazdan asla çıkmaz (yedekleme yok, yükleme yok).</string>
+    <string name="policy_p2_p4">Biyometri: parmak izi/yüz ile kilit açma yalnızca Android sistemi BiometricPrompt\'unu çağırır ve doğrulamayı yerelde tamamlar; uygulama hiçbir biyometrik veriyi toplamaz, saklamaz veya yüklemez. İlgili izni reddederseniz parmak izi/yüz ile kilit açma kullanılamaz, PIN ile kilit açma çalışmaya devam eder.</string>
+    <string name="policy_p3_t">3. Ağ bağlantıları ve verilerin gittiği yer</string>
+    <string name="policy_p3_p1">Uygulamanın yaptığı tüm ağ istekleri, geliştirici üzerinden aktarılmadan doğrudan cihazınızdan aşağıda her özellik için belirtilen hedef sunuculara gider:</string>
+    <string name="policy_p3_p2">· SMB / WebDAV / SFTP / Jellyfin kaynakları: girdiğiniz sunuculara bağlanır; kimlik bilgileri yalnızca cihazda saklanır;</string>
+    <string name="policy_p3_p3">· TMDB bilgi çekme (isteğe bağlı): kaydolup kendi API anahtarınızı girdikten sonra afiş ve film üst verisi istekleri doğrudan cihazınızdan api.themoviedb.org ve image.tmdb.org adreslerine gider (sunucuları IP adresinizi görebilir);</string>
+    <string name="policy_p3_p4">· Yansıtma: yerel ağda cihaz keşfi ve kontrol komutları gönderir; yansıtma sırasında uygulama, oynatma akışını yerel ağda rastgele bir adresten TV\'ye sunar (yalnızca yerel ağ; yansıtma durunca akış kapanır);</string>
+    <string name="policy_p3_p5">· Doğrudan ağ bağlantıları: açtığınız adrese doğrudan bağlanır.</string>
+    <string name="policy_p3_p6">· Güncelleme denetimi: uygulama başlangıcında (isteğe bağlı ve kapatılabilir) veya “Güncellemeleri denetle”ye dokunduğunuzda cihaz, en son sürümü öğrenmek için GitHub\'ın genel API\'sine (api.github.com) bağlanır. Güncelleme paketleri önce üçüncü taraf GitHub hızlandırma yansıları (gh-proxy.com, ghfast.top) üzerinden indirilir; bir kaynak başarısız olur veya ilerleme sağlamazsa uygulama sonrakine geçer ve en son GitHub\'ın indirme sunucularına döner. İndirilen her paket, GitHub\'da yayımlanan SHA-256 sağlama toplamlarıyla doğrulanır ve farklıysa yüklenmez. Bu süreçte hiçbir hesap veya cihaz tanımlayıcısı yüklenmez, ancak bağlanılan sunucular (GitHub veya yansılar) IP adresinizi görür.</string>
+    <string name="policy_p4_t">4. Açık metin trafiği bildirimi</string>
+    <string name="policy_p4_p1">Uygulama, http üzerinden NAS ve doğrudan bağlantı kaynaklarını destekler (birçok ev NAS cihazı https sunmaz). Açık metin protokollerinde iletilen içerik (hesap bilgileriniz ve oynatma dahil) aynı ağdaki üçüncü kişilerce bağlantı üzerinde yakalanabilir; SFTP/SMB şifreleme gücü sunucu yapılandırmanıza bağlıdır. Güvenilir ağlar kullanın veya şifreli protokolleri tercih edin.</string>
+    <string name="policy_p5_t">5. İzin listesi ve amaçları</string>
+    <string name="policy_p5_p1">Uygulama toplam 16 izin bildirir (üçü eski sürüm uyumluluk izinleridir); amaçları ve reddedilmesinin sonuçları aşağıdadır:</string>
+    <string name="policy_p5_p2">1. Ağ (INTERNET): ağdan oynatma, NAS kaynak bağlantıları, bilgi çekme ve yansıtma. Reddedilirse ağ özellikleri kullanılamaz; yerel oynatma etkilenmez.</string>
+    <string name="policy_p5_p3">2. Ağ durumu (ACCESS_NETWORK_STATE): veri kullanımı hatırlatmaları için kotalı ağları algılar. Reddedilirse bu hatırlatmalar çalışmaz.</string>
+    <string name="policy_p5_p4">3. Wi-Fi durumu (ACCESS_WIFI_STATE): yansıtma cihazı keşfi. Reddedilirse yansıtma cihazlarının keşfi etkilenir.</string>
+    <string name="policy_p5_p5">4. Wi-Fi çok noktaya yayın (CHANGE_WIFI_MULTICAST_STATE): DLNA cihaz keşfi protokolü için gereklidir. Reddedilirse TV\'ler keşfedilemez.</string>
+    <string name="policy_p5_p6">5. Bildirimler (POST_NOTIFICATIONS, Android 13+): arka planda oynatma için bildirim kontrolleri. Reddedilirse arka planda oynatmada bildirim olmaz.</string>
+    <string name="policy_p5_p7">6. Uyandırma kilidi (WAKE_LOCK): arka planda oynatmanın kesilmesini önler.</string>
+    <string name="policy_p5_p8">7-8. Ön plan hizmeti (FOREGROUND_SERVICE / FOREGROUND_SERVICE_MEDIA_PLAYBACK): arka planda oynatma hizmeti.</string>
+    <string name="policy_p5_p9">9. Tüm dosyalara erişim (MANAGE_EXTERNAL_STORAGE): RMVB gibi standart olmayan biçimleri altyazılarıyla birlikte oynatmak için tüm dosyaların görünür olması gerekir. Bu izin yalnızca sistem ayarlarından elle verdiğinizde etkinleşir; olmadan da yaygın biçimler oynatılabilir (sistem medya kütüphanesi yolu üzerinden).</string>
+    <string name="policy_p5_p10">10. Video medya okuyucu (READ_MEDIA_VIDEO, Android 13+): medya kütüphanesindeki videoları tarar ve oynatır. Reddedilirse medya kütüphanesi videoları taranamaz (bunun yerine tüm dosyalara erişim verebilir veya videoları sistemin Birlikte aç seçeneğiyle açabilirsiniz).</string>
+    <string name="policy_p5_p11">11. Depolama okuma (READ_EXTERNAL_STORAGE, yalnızca Android 12L ve altı): eski sistemlerde medya okuma. Reddedilirse bu sistemlerde medya kütüphanesi taraması kullanılamaz.</string>
+    <string name="policy_p5_p12">12. Depolama yazma (WRITE_EXTERNAL_STORAGE, yalnızca Android 9 ve altı): eski sistemlerde bağış QR kodunu galeriye kaydetme. Reddedilirse bağış kodu kaydedilemez (diğer özellikler etkilenmez).</string>
+    <string name="policy_p5_p13">13. Pil optimizasyonu muafiyeti (REQUEST_IGNORE_BATTERY_OPTIMIZATIONS): Samsung gibi üreticilerin agresif arka plan ilkeleri uzun ömürlü NAS bağlantılarını kesebilir. Yalnızca bir kez sorulur; reddedebilirsiniz.</string>
+    <string name="policy_p5_p14">14. Bilinmeyen uygulamaları yükleme (REQUEST_INSTALL_PACKAGES): yalnızca güncelleme iletişim kutusunda “İndir ve yükle”ye dokunduğunuzda, indirilen güncelleme paketini sistem yükleyicisine iletmek için kullanılır. Reddedilirse tek dokunuşla uygulama içi güncelleme devre dışı kalır; APK\'yı yine tarayıcıda indirip elle yükleyebilirsiniz.</string>
+    <string name="policy_p5_p15">15. Biyometri (USE_BIOMETRIC): yalnızca gizlilik kilidini açarken Android sistemi parmak izi/yüz doğrulama iletişim kutusunu getirmek için kullanılır; doğrulama sistem tarafından yerelde tamamlanır ve uygulama biyometrik verilere hiç dokunmaz. Reddedilirse parmak izi/yüz ile kilit açma kullanılamaz; PIN ile kilit açma etkilenmez.</string>
+    <string name="policy_p5_p16">16. Parmak izi (USE_FINGERPRINT, yalnızca Android 9 ve altı): eski sistemlerde biyometrik kilit açma için uyumluluk izni. Reddedilirse bu sistemlerde parmak izi ile kilit açma kullanılamaz; PIN ile kilit açma etkilenmez.</string>
+    <string name="policy_p6_t">6. Sistem yedeklemeleri</string>
+    <string name="policy_p6_p1">Uygulama, medya veritabanını (NAS kimlik bilgileri ve izleme geçmişi dahil) ve tüm tercihleri Android bulut yedeklemesinin ve cihaz taşımanın dışında tutar; SFTP ana bilgisayar parmak izi dosyası ve yerel çökme günlükleri de hariçtir. Cihaz taşıdıktan sonra kaynakların yeniden eklenmesi gerekir.</string>
+    <string name="policy_p7_t">7. Reşit olmayanlar</string>
+    <string name="policy_p7_p1">Uygulama hiçbir bilgi toplamaz (reşit olmayanlardan da) ve yaş doğrulaması yoktur; ebeveynler kullanımı sistemin yerleşik ekran süresi yönetim araçlarıyla yönetebilir.</string>
+    <string name="policy_p8_t">8. Bu politikadaki değişiklikler</string>
+    <string name="policy_p8_p1">Bu politikanın bir sürüm numarası ve güncelleme tarihi vardır; toplama kapsamı veya izinlerin amaçları önemli ölçüde değişirse onay istemi uygulamayı bir sonraki başlatışınızda yeniden gösterilir. Önceki sürümler sürümler sayfasında görüntülenebilir.</string>
+    <string name="policy_p9_t">9. Bize ulaşın</string>
+    <string name="policy_p9_p1">Bu politikayla ilgili her türlü soru, düzeltme veya silme talebi için (geliştirici verilerinizin hiçbirine sahip olmasa da) iletişim: liuyouwu1999@163.com. Makul bir süre içinde yanıt vereceğiz.</string>
 
-    <!-- User agreement (8 sections, 8 paragraphs; keys policy_ua{N}_t / policy_ua{N}_p{M}) -->
-    <string name="policy_ua1_t">1. Acceptance of this agreement</string>
-    <string name="policy_ua1_p1">By downloading, installing, or using NovaX (hereinafter referred to as the app), you confirm that you have read and agreed to this agreement. If you do not agree, please exit and uninstall the app.</string>
-    <string name="policy_ua2_t">2. Provided as is</string>
-    <string name="policy_ua2_p1">The app is a free work by an individual developer, provided as is. The developer does not promise that it will run defect-free on all devices, with all file formats, or under all network conditions, nor promise continuous updates. Donations are voluntary support and do not constitute a service contract.</string>
-    <string name="policy_ua3_t">3. Content responsibility</string>
-    <string name="policy_ua3_p1">The app only provides the ability to play local and local-network files; it does not provide, store, or recommend any content. You are solely responsible for the origin and legality of the content you play with the app; you must not use the app to distribute or display content that violates laws and regulations or the rights of others.</string>
-    <string name="policy_ua4_t">4. Intellectual property</string>
-    <string name="policy_ua4_p1">The copyright of the app\'s interface and code belongs to the developer; the open-source components it relies on belong to their respective rights holders, see the in-app Settings - About - Open-source licenses list for acknowledgments. The NovaX name and icon must not be misused.</string>
-    <string name="policy_ua5_t">5. Third-party services</string>
-    <string name="policy_ua5_p1">Features such as casting, NAS connections, and TMDB scraping depend on third-party devices or services you configure yourself; their availability and security are the responsibility of the respective providers. Feature failures caused by changes to third-party services do not constitute a breach by the developer.</string>
-    <string name="policy_ua6_t">6. Disclaimer and limitation of liability</string>
-    <string name="policy_ua6_p1">To the maximum extent permitted by law, the developer is not liable for any direct or indirect losses caused by your use of, or inability to use, the app. If disputes arise from content you play or forward, you bear the responsibility yourself.</string>
-    <string name="policy_ua7_t">7. Changes to this agreement</string>
-    <string name="policy_ua7_p1">This agreement is versioned together with the privacy policy; the consent dialog will be shown again at the next launch after major changes. Continued use is deemed acceptance of the amended agreement.</string>
-    <string name="policy_ua8_t">8. Contact</string>
-    <string name="policy_ua8_p1">Contact email: liuyouwu1999@163.com.</string>
+    <string name="policy_ua1_t">1. Bu sözleşmenin kabulü</string>
+    <string name="policy_ua1_p1">NovaX\'i (bundan sonra uygulama) indirerek, yükleyerek veya kullanarak bu sözleşmeyi okuduğunuzu ve kabul ettiğinizi onaylarsınız. Kabul etmiyorsanız lütfen uygulamadan çıkın ve kaldırın.</string>
+    <string name="policy_ua2_t">2. Olduğu gibi sunulur</string>
+    <string name="policy_ua2_p1">Uygulama, bireysel bir geliştiricinin ücretsiz eseridir ve olduğu gibi sunulur. Geliştirici, uygulamanın tüm cihazlarda, tüm dosya biçimlerinde veya tüm ağ koşullarında kusursuz çalışacağını ya da sürekli güncelleneceğini taahhüt etmez. Bağışlar gönüllü destektir ve hizmet sözleşmesi oluşturmaz.</string>
+    <string name="policy_ua3_t">3. İçerik sorumluluğu</string>
+    <string name="policy_ua3_p1">Uygulama yalnızca yerel ve yerel ağdaki dosyaları oynatma imkânı sunar; hiçbir içerik sağlamaz, saklamaz veya önermez. Uygulamayla oynattığınız içeriğin kaynağından ve yasallığından yalnızca siz sorumlusunuz; uygulamayı yasalara ve düzenlemelere veya başkalarının haklarına aykırı içerik dağıtmak ya da göstermek için kullanamazsınız.</string>
+    <string name="policy_ua4_t">4. Fikri mülkiyet</string>
+    <string name="policy_ua4_p1">Uygulamanın arayüzünün ve kodunun telif hakkı geliştiriciye aittir; dayandığı açık kaynak bileşenler ilgili hak sahiplerine aittir, teşekkürler için uygulama içi Ayarlar - Hakkında - Açık kaynak lisansları listesine bakın. NovaX adı ve simgesi kötüye kullanılamaz.</string>
+    <string name="policy_ua5_t">5. Üçüncü taraf hizmetler</string>
+    <string name="policy_ua5_p1">Yansıtma, NAS bağlantıları ve TMDB bilgi çekme gibi özellikler, kendi yapılandırdığınız üçüncü taraf cihazlara veya hizmetlere bağlıdır; bunların kullanılabilirliği ve güvenliği ilgili sağlayıcıların sorumluluğundadır. Üçüncü taraf hizmetlerdeki değişikliklerden kaynaklanan özellik arızaları geliştiricinin ihlali sayılmaz.</string>
+    <string name="policy_ua6_t">6. Sorumluluk reddi ve sorumluluğun sınırlandırılması</string>
+    <string name="policy_ua6_p1">Yasaların izin verdiği azami ölçüde geliştirici, uygulamayı kullanmanızdan veya kullanamamanızdan kaynaklanan doğrudan ya da dolaylı hiçbir zarardan sorumlu değildir. Oynattığınız veya ilettiğiniz içerikten uyuşmazlık doğarsa sorumluluğu kendiniz üstlenirsiniz.</string>
+    <string name="policy_ua7_t">7. Bu sözleşmedeki değişiklikler</string>
+    <string name="policy_ua7_p1">Bu sözleşme, gizlilik politikasıyla birlikte sürümlenir; önemli değişikliklerden sonra bir sonraki açılışta onay iletişim kutusu yeniden gösterilir. Kullanıma devam etmek, değiştirilmiş sözleşmenin kabulü sayılır.</string>
+    <string name="policy_ua8_t">8. İletişim</string>
+    <string name="policy_ua8_p1">İletişim e-postası: liuyouwu1999@163.com.</string>
 </resources>
